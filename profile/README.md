@@ -2,7 +2,7 @@
 
 Scigantic is a catalog of more than 8,000 public scientific datasets (cryo-EM and protein structure, cancer genomics and imaging, neuroscience, chemistry and drug discovery, earth observation, climate) that open in a hosted Jupyter notebook with the data already mounted, so there is no download step. Search it at [scigantic.com/explore](https://scigantic.com/explore?utm_source=github&utm_medium=org-profile&utm_campaign=org-profile), or from an AI assistant through the public MCP server at `https://api.scigantic.com/mcp`.
 
-The packages in this org are the Python libraries behind that catalog, released on their own. Each one reads a specific public archive or file format: EMPIAR, EMDB, AlphaFold DB, ChEMBL, PubChem, SureChEMBL, the NCI Genomic and Imaging Data Commons, the Brain Image Library and others. They search and stream the data in place, without a mirror of your own and without downloading more than you ask for. All are MIT or MIT-0 licensed and work without a Scigantic account.
+The packages in this org are the Python libraries behind that catalog, released on their own. Each one reads a specific public archive or file format: EMPIAR, EMDB, AlphaFold DB, ChEMBL, PubChem, SureChEMBL, the NCI Genomic and Imaging Data Commons, the Brain Image Library and others. They search and stream the data in place, without a mirror of your own and without downloading more than you ask for. The libraries are MIT or MIT-0 licensed and work without a Scigantic account. The one exception is the `scigantic-gpu` command line tool, listed below, which is proprietary and licensed for evaluation use only.
 
 ```python
 import scigantic_nci as nci
@@ -67,6 +67,10 @@ Browse the catalog by field: [structural biology](https://scigantic.com/topics/s
 | [scigantic-headers](https://github.com/Scigantic/scigantic-headers) | Decode scientific file headers (cryo-EM, imaging, flow cytometry, mass spec, sequencing, structural biology) into typed fields. Zero dependencies. |
 | [scigantic-mcp](https://github.com/Scigantic/scigantic-mcp) | MCP server for the Scigantic archive catalog: search thousands of datasets and get LLM-ready schema cards without downloading anything |
 | [scigantic](https://github.com/Scigantic/scigantic) | Command line and Python launcher: give it a Hugging Face dataset or a Scigantic archive id and it opens the dataset in a hosted notebook, or lists and streams the files locally over `hf://` |
+| [scigantic-gpu](https://github.com/Scigantic/scigantic-gpu) | Command line tool to run your own Python script on a GPU in Scigantic's cloud, with a per-account spending cap. Proprietary licence, evaluation use only; it needs a Scigantic account |
+| [scigantic-cryoem-context](https://github.com/Scigantic/scigantic-cryoem-context) | Rust service that enriches cryo-EM ingestion events on a Kafka bus with EMDB and EMPIAR reference context and flags setup mismatches before processing |
+| [allotropy-frontdoor](https://github.com/Scigantic/allotropy-frontdoor) | Check a lab instrument export or an ASM JSON file against allotropy and the Allotrope Simple Model schemas, entirely in the browser |
+| [kiro-power](https://github.com/Scigantic/kiro-power) | Kiro power for finding and loading public scientific datasets through the Scigantic catalog |
 | [scigantic-cards](https://github.com/Scigantic/scigantic-cards) | A JSON format for describing a dataset to an LLM agent, a linter for it, and `init` to draft a card from a folder or bucket (file counts, sizes, CSV columns, decoded file headers). `verify` runs the card's snippets to check they work. JSON Schema included. Zero dependencies. |
 
 ```
@@ -77,4 +81,14 @@ pip install scigantic-empiar scigantic-emdb scigantic-wwpdb scigantic-cryoet \
             scigantic-mcp scigantic-cards scigantic
 ```
 
-Each package has its own README, tests and CI. Issues and PRs are welcome.
+## Tutorials and challenge entries
+
+| Repository | What it is |
+|---|---|
+| [tahoe-seaad-alzheimers](https://github.com/Scigantic/tahoe-seaad-alzheimers) | Tutorial notebook: score Tahoe-100M's 379 drugs against the SEA-AD Alzheimer's astrocyte signature, reading only the Parquet row groups needed |
+| [scverse-census-tutorial](https://github.com/Scigantic/scverse-census-tutorial) | Tutorial notebook: open the CZ CELLxGENE Census, pull 3,600 human retina nuclei into AnnData, and run the standard scanpy workflow |
+| [virtual-embryo-challenge-t1-baseline](https://github.com/Scigantic/virtual-embryo-challenge-t1-baseline) | Task 1 first-submission tutorial for the Virtual Embryo Challenge |
+| [open-admet-challenge-cyp](https://github.com/Scigantic/open-admet-challenge-cyp) | How schema cards and retrieval infrastructure were used for the OpenADMET CYP inhibition blind challenge |
+| [sbgrid-cryoem-tournament-2026](https://github.com/Scigantic/sbgrid-cryoem-tournament-2026) | Team entry in the SBCloud CryoEM Tournament 2026: open-source RELION processing, methods and scripts |
+
+Each repository has its own README; test and CI coverage varies by repository. Issues and PRs are welcome.

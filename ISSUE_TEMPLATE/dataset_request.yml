@@ -1,0 +1,25 @@
+name: Dataset request
+description: Ask for a public dataset to be added to the catalog
+labels: ["dataset"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Dataset name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where it is hosted
+      description: A link to the dataset page or bucket.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence or terms of use
+  - type: textarea
+    id: why
+    attributes:
+      label: What you would use it for
